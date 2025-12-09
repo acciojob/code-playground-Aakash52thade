@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Routes, Route, Link } from 'react-router-dom';
-import Login from './Login'; // Adjust path if needed: './components/Login'
-import Playground from './Playground'; // Adjust path if needed: './components/Playground'
-import PrivateRoute from './PrivateRoute'; // Adjust path if needed: './components/PrivateRoute'
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'; // Added BrowserRouter
+import Login from './Login';
+import Playground from './Playground';
+import PrivateRoute from './PrivateRoute';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -16,7 +16,6 @@ function App() {
   };
 
   return (
-   
       <div className="main-container">
         <h1>Code Playground</h1>
         
@@ -27,10 +26,12 @@ function App() {
             : "You are not authenticated, Please login first"}
         </p>
 
-        {/* Navigation Links */}
+        {/* Navigation Links - FIXED: Added <ul> wrapper */}
         <nav>
-         <li> <Link to="/playground">Playground</Link> </li>
-          <li> <Link to="/login">Login</Link></li>
+          <ul> {/* Added this */}
+            <li><Link to="/playground">Playground</Link></li>
+            <li><Link to="/login">Login</Link></li>
+          </ul> {/* Added this */}
         </nav>
 
         {/* Routes */}
@@ -52,7 +53,6 @@ function App() {
           />
         </Routes>
       </div>
-  
   );
 }
 

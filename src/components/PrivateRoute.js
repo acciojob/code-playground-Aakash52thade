@@ -3,9 +3,8 @@ import {Navigate} from 'react-router-dom'
 
 const PrivateRoute = ({isAuthenticated, children}) => {
   return (
-    <div>
-        {isAuthenticated ? children : <Navigate to='/login' />}
-    </div>
+    // Remove the wrapping <div> - it should return directly
+    isAuthenticated ? children : <Navigate to='/login' />
   )
 }
 
